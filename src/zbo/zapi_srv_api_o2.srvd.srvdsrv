@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for ZC_SRV_API'
+define service ZAPI_SRV_API_O2 {
+  expose ZC_SRV_API as ServiceApi;
+}

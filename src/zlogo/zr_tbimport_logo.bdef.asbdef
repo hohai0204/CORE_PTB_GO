@@ -1,0 +1,50 @@
+managed implementation in class ZBP_R_TBIMPORT_LOGO unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TBIMPORT_LOGO alias ZrTbimportLogo
+persistent table ZTB_IMPORT_LOGO
+extensible
+draft table ZTBIMPORT_LOGO_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Companycode;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update )
+   Companycode;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZTB_IMPORT_LOGO corresponding extensible
+  {
+    Companycode = COMPANYCODE;
+    Attachment = ATTACHMENT;
+    Mimetype = MIMETYPE;
+    Filename = FILENAME;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

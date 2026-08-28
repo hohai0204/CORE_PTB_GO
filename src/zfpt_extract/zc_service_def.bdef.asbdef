@@ -1,0 +1,53 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_SERVICE_DEF
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _ServiceAttachment { create; with draft; }
+  use association _ServiceField { create; with draft; }
+  use association _ServiceForm { create; with draft; }
+//  use association _ServiceAttachment { create;  }
+//  use association _ServiceField { create; }
+
+  use action getFile;
+  use action GenerateXmlFromDdic;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+}
+
+define behavior for ZC_SERVICE_ATM
+{
+  use update;
+  use delete;
+
+  use association _ServiceDef { with draft; }
+//  use association _ServiceDef {  }
+}
+
+define behavior for ZC_SERVICE_FLD
+{
+  use update;
+  use delete;
+
+  use association _ServiceDef { with draft; }
+//  use association _ServiceDef { }
+}
+
+define behavior for ZC_SERVICE_FORM
+{
+  use update;
+  use delete;
+
+  use association _ServiceDef { with draft; }
+//  use association _ServiceDef { }
+}

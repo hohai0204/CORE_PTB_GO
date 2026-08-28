@@ -1,0 +1,156 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'TemplateID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'TemplateID'
+@UI.headerInfo.typeName: 'Template'
+@UI.headerInfo.typeNamePlural: 'Upload Excel Templates'
+@UI: {
+      /* Presentation Variant */
+      presentationVariant: [{
+        sortOrder: [
+          { by: 'TemplateID',  direction: #ASC }
+        ],
+
+        visualizations: [{ type: #AS_LINEITEM }]
+      }]
+}
+annotate view ZC_EX_TMPL_HDR with
+{
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  },
+  {
+    label: 'Item Information',
+    id: 'ItemInfo',
+    purpose: #STANDARD,
+    position: 20 ,
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_TemplateItems'
+  }]
+  @UI.identification: [ {
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  TemplateID;
+  
+  @EndUserText.label: 'Description'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Description'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'Description'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  Description;
+  
+  @EndUserText.label: 'TargetCdsView'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'TargetCdsView'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'TargetCdsView'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  TargetCdsView;
+  
+  @EndUserText.label: 'SheetName'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'SheetName'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'SheetName'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  SheetName;
+  
+  @UI.identification: [ {
+    position: 50 
+  } ]
+  @UI.lineItem: [ {
+    position: 50 
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 60 
+  } ]
+  @UI.lineItem: [ {
+    position: 60 
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 70 
+  } ]
+  @UI.lineItem: [ {
+    position: 70 
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  LocalLastChangedBy;
+  
+  @UI.identification: [ {
+    position: 80 
+  } ]
+  @UI.lineItem: [ {
+    position: 80 
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  LocalLastChangedAt;
+  
+  @UI.identification: [ {
+    position: 90 
+  } ]
+  @UI.lineItem: [ {
+    position: 90 
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  LastChangedAt;
+  
+  @EndUserText.label: '_BaseEntity'
+  @UI.identification: [ {
+    position: 100 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.lineItem: [ {
+    position: 100 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  _BaseEntity;
+}

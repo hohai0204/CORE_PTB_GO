@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { title: { type: #STANDARD, value: 'Uuid' },
+                  typeNamePlural: 'ADS Form - XML',
+                  description: { type: #STANDARD, value: 'ServiceName' } }
+
+annotate entity ZC_SERVICE_FORM with
+
+{
+  @UI.facet: [ { label: 'General Information',
+                 id: 'GeneralInfo',
+                 purpose: #STANDARD,
+                 position: 10,
+                 type: #IDENTIFICATION_REFERENCE } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  Uuid;
+
+  @UI.identification: [ { position: 20, hidden: true } ]
+  @UI.lineItem: [ { position: 20, hidden: true } ]
+  @UI.selectionField: [ { position: 20 } ]
+  ServiceName;
+
+  @UI.hidden
+  FileName;
+
+  @UI.hidden
+  MimeType;
+
+
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30 } ]
+  FileData;
+
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 40 } ]
+  Note;
+
+  @UI.lineItem: [ { position: 50 } ]
+  CreatedBy;
+
+  @UI.lineItem: [ { position: 60 } ]
+  CreatedAt;
+
+  @UI.lineItem: [ { position: 70 } ]
+  LocalLastChangedBy;
+
+  @UI.lineItem: [ { position: 80 } ]
+  LocalLastChangedAt;
+}

@@ -1,0 +1,13 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_VARIANT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_VARIANT'
+  }
+}
+define service ZUI_VARIANT_O4
+  provider contracts odata_v4_ui {
+  expose ZC_VARIANT   as Variant;
+  expose ZC_VARIANT_I as VariantItem;
+}

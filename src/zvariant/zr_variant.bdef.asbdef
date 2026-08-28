@@ -1,0 +1,88 @@
+managed implementation in class ZBP_R_VARIANT unique;
+strict ( 2 );
+
+with draft;
+extensible;
+define behavior for ZR_VARIANT alias Variant
+persistent table ztb_variant
+extensible
+draft table ztb_variant_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+early numbering
+{
+  field ( mandatory : create )
+  VariantName;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  VariantName;
+
+  association _Item { create; with draft; }
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ztb_variant corresponding extensible
+    {
+      VariantName        = variant_name;
+      VariantDescription = variant_description;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for ZI_VARIANT_I alias VariantItem
+persistent table ztb_variant_i
+draft table ztb_variant_i_d
+lock dependent by _Header
+authorization dependent by _Header
+etag master LocalLastChangedAt
+early numbering
+{
+  update;
+  delete;
+  //  field ( readonly : update ) VariantName, Line;
+  field ( readonly )
+  VariantName, Line, CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Zoption, Zsign, Zlow;
+  association _Header { with draft; }
+
+  determination setItemLine on save { create; update; }
+
+  mapping for ztb_variant_i
+    {
+      VariantName        = variant_name;
+      Line               = line;
+      Zoption            = zoption;
+      Zsign              = zsign;
+      Zlow               = zlow;
+      Zhigh              = zhigh;
+      ValueDesc          = value_desc;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

@@ -1,0 +1,9 @@
+CLASS zbp_r_attachment DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_attachment.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_R_ATTACHMENT IMPLEMENTATION.
+ENDCLASS.

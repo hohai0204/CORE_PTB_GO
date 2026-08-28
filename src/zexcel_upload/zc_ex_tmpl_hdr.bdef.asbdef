@@ -1,0 +1,29 @@
+projection implementation in class ZBP_C_EX_TMPL_HDR unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_EX_TMPL_HDR alias TemplateHeader
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _TemplateItems abbreviation TemplateItems { create; with draft; }
+
+}
+define behavior for ZC_EX_TMPL_ITM alias TemplateItems
+{
+  use update;
+  use delete;
+
+  use association _TemplateHeader abbreviation TemplateHeader { with draft; }
+}

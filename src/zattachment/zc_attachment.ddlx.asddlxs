@@ -1,0 +1,96 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'UUID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'AppID'
+@UI.headerInfo.typeName: 'Attachment'
+@UI.headerInfo.typeNamePlural: 'Attachments'
+@UI.createHidden: true
+@UI.updateHidden: true
+@UI: {
+      /* Presentation Variant */
+      presentationVariant: [{
+        sortOrder: [
+          { by: 'LocalLastChangedAt',  direction: #DESC }
+        ],
+
+        visualizations: [{ type: #AS_LINEITEM }]
+      }]
+}
+annotate view ZC_ATTACHMENT with
+
+{
+
+  @UI.facet: [ { label: 'General Information',
+                 id: 'GeneralInfo',
+                 purpose: #STANDARD,
+                 position: 10,
+                 type: #IDENTIFICATION_REFERENCE },
+               { label: 'Attachment Item',
+                 id: 'AttachmentItem',
+                 purpose: #STANDARD,
+                 position: 20,
+                 type: #LINEITEM_REFERENCE,
+                 targetElement: '_AttachmentItem' } ]
+                 
+  @EndUserText.label: 'Attachment ID'
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  UUID;
+
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  ModuleObject;
+
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  AppID;
+
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40 } ]
+  Attachment;
+
+  @EndUserText.label: 'File Name'
+//  @UI.identification: [ { position: 50, label: 'Filename' } ]
+//  @UI.lineItem: [ { position: 50, label: 'Filename' } ]
+  @UI.selectionField: [ { position: 50 } ]
+//  @UI.hidden: true
+  Filename;
+
+  @EndUserText.label: 'Mimetype'
+//  @UI.identification: [ { position: 60, label: 'Mimetype' } ]
+//  @UI.lineItem: [ { position: 60, label: 'Mimetype' } ]
+//  @UI.selectionField: [ { position: 60 } ]
+  @UI.hidden: true
+  Mimetype;
+
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  @UI.selectionField: [ { position: 70 } ]
+  Note;
+
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80 } ]
+//  @UI.selectionField: [ { position: 80 } ]
+//  @Consumption.filter.hidden: true
+  CreatedBy;
+
+  @UI.identification: [ { position: 90 } ]
+  @UI.lineItem: [ { position: 90 } ]
+//  @UI.selectionField: [ { position: 90 } ]
+  CreatedAt;
+
+  @UI.identification: [ { position: 100 } ]
+  @UI.lineItem: [ { position: 100 } ]
+//  @UI.selectionField: [ { position: 100 } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ { position: 110 } ]
+  @UI.lineItem: [ { position: 110 } ]
+//  @UI.selectionField: [ { position: 110 } ]
+  LocalLastChangedAt;
+
+}

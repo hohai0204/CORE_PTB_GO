@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_FSV'
+@MappingRole: true
+define role ZR_FSV {
+  grant select on ZR_FSV
+  where TRUE;
+}

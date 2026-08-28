@@ -1,0 +1,148 @@
+managed implementation in class zbp_r_service_def unique;
+strict ( 2 );
+
+with draft;
+define behavior for ZR_SERVICE_DEF alias Service
+persistent table ztb_service_def
+draft table ztb_srvice_def_d
+lock master
+total etag LocalLastChangedAt
+authorization master ( global, instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( readonly : update ) ServiceName;
+  field ( mandatory ) ServiceDesc, RootNodeName;
+
+  association _ServiceAttachment { create; with draft; }
+  association _ServiceField { create; with draft; }
+  association _ServiceForm { create; with draft; }
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare;
+
+  action ( features : instance ) getFile;
+  action ( features : instance ) GenerateXmlFromDdic;
+
+  side effects
+  { action getFile affects entity _ServiceAttachment;
+    action GenerateXmlFromDdic affects entity _ServiceForm;
+  }
+
+  mapping for ztb_service_def
+    {
+      ServiceName        = service_name;
+      ServiceDesc        = service_desc;
+      RootNodeName       = root_node_name;
+      IsActiveDraft      = is_active_draft;
+      TypeName           = type_name;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for zi_service_atm alias ServiceAtm
+persistent table ztb_service_atm
+draft table ztb_srvice_atm_d
+lock dependent by _ServiceDef
+authorization dependent by _ServiceDef
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  field ( readonly : update ) Ext;
+  field ( readonly ) ServiceName, FileContent, CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  association _ServiceDef { with draft; }
+
+  determination getData on modify { field FileData; }
+  side effects { field FileData affects field MimeType; }
+
+  mapping for ztb_service_atm
+    {
+      Ext                = ext;
+      ServiceName        = service_name;
+      FileName           = file_name;
+      MimeType           = mime_type;
+      FileData           = file_data;
+      FileContent        = file_content;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for zi_service_fld alias ServiceFld
+persistent table ztb_service_fld
+draft table ztb_srvice_fld_d
+lock dependent by _ServiceDef
+authorization dependent by _ServiceDef
+etag master LocalLastChangedAt
+{
+
+  update;
+  delete;
+
+  field ( mandatory ) Value;
+  field ( readonly : update ) FieldName;
+  field ( readonly ) ServiceName, CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  association _ServiceDef { with draft; }
+
+  mapping for ztb_service_fld
+    {
+      FieldName          = field_name;
+      ServiceName        = service_name;
+      Value              = value;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+
+
+define behavior for ZI_SERVICE_FORM alias ServiceForm
+persistent table ztb_service_form
+draft table ztb_srvice_frm_d
+lock dependent by _ServiceDef
+authorization dependent by _ServiceDef
+etag master LocalLastChangedAt
+early numbering
+{
+
+  update;
+  delete;
+
+  field ( readonly : update ) uuid;
+  field ( readonly ) ServiceName, CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  association _ServiceDef { with draft; }
+
+  mapping for ztb_service_form
+    {
+      Uuid               = uuid;
+      ServiceName        = service_name;
+      FileName           = file_name;
+      MimeType           = mime_type;
+      FileData           = file_data;
+      Note               = note;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

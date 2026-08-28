@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_SRV_API'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_SRV_API'
+  }
+}
+define service ZUI_SRV_API_O4
+  provider contracts odata_v4_ui {
+  expose ZC_SRV_API as ZServiceApi;
+}

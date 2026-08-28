@@ -1,0 +1,115 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'StatementVersion'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'StatementVersion'
+@UI.headerInfo.typeName: 'FSV - Item'
+@UI.headerInfo.typeNamePlural: 'FSVs'
+
+@UI: {
+      /* Presentation Variant */
+      presentationVariant: [{
+        sortOrder: [
+          { by: 'StatementVersion',  direction: #ASC },
+          { by: 'Sequence',  direction: #ASC }
+        ],
+
+        visualizations: [{ type: #AS_LINEITEM }]
+      }]
+}
+
+annotate view ZC_FSV with
+
+{
+  @EndUserText.label: 'Statement Version'
+  @UI.facet: [ { label: 'General Information',
+                 id: 'GeneralInfo',
+                 purpose: #STANDARD,
+                 position: 10,
+                 type: #IDENTIFICATION_REFERENCE } ]
+  @UI.identification: [ { position: 10, label: 'Statement Version' } ]
+  @UI.lineItem: [ { position: 10, label: 'Statement Version' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  StatementVersion;
+
+  @EndUserText.label: 'Node ID'
+  @UI.identification: [ { position: 20, label: 'Node ID' } ]
+  @UI.lineItem: [ { position: 20, label: 'Node ID' } ]
+  @UI.selectionField: [ { position: 20 } ]
+  NodeID;
+
+  @EndUserText.label: 'Node Description'
+  @UI.identification: [ { position: 30, label: 'Node Description' } ]
+  @UI.lineItem: [ { position: 30, label: 'Node Description' } ]
+  @UI.selectionField: [ { position: 30 } ]
+  NodeDescription;
+
+  @EndUserText.label: 'Note'
+  @UI.identification: [ { position: 40, label: 'Note' } ]
+  @UI.lineItem: [ { position: 40, label: 'Note' } ]
+  @UI.selectionField: [ { position: 40 } ]
+  Note;
+
+  @EndUserText.label: 'Payment Diff Reason'
+  @UI.identification: [ { position: 50, label: 'Payment Diff Reason' } ]
+  @UI.lineItem: [ { position: 50, label: 'Payment Diff Reason' } ]
+  @UI.selectionField: [ { position: 50 } ]
+  PaymentDiffReason;
+
+  @EndUserText.label: 'Reason Long Text'
+  @UI.identification: [ { position: 60, label: 'Reason Long Text' } ]
+  @UI.lineItem: [ { position: 60, label: 'Reason Long Text' } ]
+  @UI.selectionField: [ { position: 60 } ]
+  ReasonLongText;
+
+  @EndUserText.label: 'Sequence'
+//  @UI.hidden: true
+  @UI.identification: [ { position: 70, label: 'Sequence' } ]
+  @UI.lineItem: [ { position: 70, label: 'Sequence' } ]
+  @UI.selectionField: [ { position: 70 } ]
+  Sequence;
+
+  @EndUserText.label: 'Bold'
+  @UI.identification: [ { position: 80, label: 'Bold' } ]
+  @UI.lineItem: [ { position: 80, label: 'Bold' } ]
+  @UI.selectionField: [ { position: 80 } ]
+  IsBold;
+
+  @EndUserText.label: 'Italic'
+  @UI.identification: [ { position: 90, label: 'Italic' } ]
+  @UI.lineItem: [ { position: 90, label: 'Italic' } ]
+  @UI.selectionField: [ { position: 90 } ]
+  IsItalic;
+
+  @EndUserText.label: 'Hidden Item'
+  @UI.identification: [ { position: 100, label: 'Hidden Item' } ]
+  @UI.lineItem: [ { position: 100, label: 'Hidden Item' } ]
+  @UI.selectionField: [ { position: 100 } ]
+  IsHidden;
+
+  @EndUserText.label: 'Hidden Amount'
+  @UI.identification: [ { position: 100, label: 'Hidden Amount' } ]
+  @UI.lineItem: [ { position: 100, label: 'Hidden Amount' } ]
+  @UI.selectionField: [ { position: 100 } ]
+  IsHiddenAmount;
+
+  @UI.identification: [ { position: 110 } ]
+  @UI.lineItem: [ { position: 110 } ]
+  @UI.selectionField: [ { position: 110 } ]
+  CreatedBy;
+
+  @UI.identification: [ { position: 120 } ]
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.selectionField: [ { position: 120 } ]
+  CreatedAt;
+
+  @UI.identification: [ { position: 130 } ]
+  @UI.lineItem: [ { position: 130 } ]
+  @UI.selectionField: [ { position: 130 } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ { position: 140 } ]
+  @UI.lineItem: [ { position: 140 } ]
+  @UI.selectionField: [ { position: 140 } ]
+  LocalLastChangedAt;
+}

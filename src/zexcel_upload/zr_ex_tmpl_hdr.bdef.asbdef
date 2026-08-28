@@ -1,0 +1,94 @@
+managed implementation in class ZBP_R_EX_TMPL_HDR unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_EX_TMPL_HDR alias TemplateHeader
+persistent table ztb_ex_tmpl_hdr
+extensible
+draft table ztb_ex_tpl_hdr_d
+etag master Locallastchangedat
+lock master total etag Lastchangedat
+authorization master ( global, instance )
+early numbering
+
+{
+  field ( mandatory : create )
+  TemplateID;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  TemplateID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _TemplateItems abbreviation TemplateItems { create ( features : instance ); with draft; }
+
+  determination CreateTemplateItems on save { create; update; field TargetCdsView; }
+
+  mapping for ztb_ex_tmpl_hdr corresponding extensible
+    {
+      TemplateID         = template_id;
+      Description        = description;
+      TargetCdsView      = target_cds_view;
+      SheetName          = sheet_name;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+
+define behavior for ZI_EX_TMPL_ITM alias TemplateItems
+persistent table ztb_ex_tmpl_itm
+draft table ztb_ex_tpl_itm_d
+lock dependent by _TemplateHeader
+authorization dependent by _TemplateHeader
+etag master LocalLastChangedAt
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+
+
+  field ( readonly )
+  TemplateID, FieldPosition,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  association _TemplateHeader abbreviation TemplateHeader { with draft; }
+  mapping for ztb_ex_tmpl_itm corresponding
+    {
+      TemplateID         = template_id;
+      FieldPosition      = field_position;
+      ExcelColumn        = excel_column;
+      FieldName          = field_name;
+      FieldLabel         = field_label;
+      FieldType          = field_type;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

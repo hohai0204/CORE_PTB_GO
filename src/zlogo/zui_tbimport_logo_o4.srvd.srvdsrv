@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBIMPORT_LOGO'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBIMPORT_LOGO'
+  }
+}
+define service ZUI_TBIMPORT_LOGO_O4 provider contracts odata_v4_ui {
+  expose ZC_TBIMPORT_LOGO;
+}

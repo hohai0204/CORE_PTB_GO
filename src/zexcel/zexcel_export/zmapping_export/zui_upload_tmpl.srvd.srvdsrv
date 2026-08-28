@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition Upload Template Export Excel'
+define service ZUI_UPLOAD_TMPL
+  provider contracts odata_v4_ui {
+  expose ZC_UPLOAD_TMPL as File;
+  expose ZC_TMPL_EXPORT as dataFile;
+}

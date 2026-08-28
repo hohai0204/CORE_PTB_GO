@@ -1,0 +1,177 @@
+@Metadata.layer: #CORE
+@UI: {
+createHidden: true,
+updateHidden: true,
+deleteHidden: true,
+headerInfo: {
+    title: {
+        type: #STANDARD,
+        value: 'TemplateName'
+    },
+    description: {
+        type: #STANDARD,
+        value: 'FormName'
+    },
+    typeName: 'Template',
+    typeNamePlural: 'Templates'
+},
+  /* Presentation Variant */
+  presentationVariant: [{
+    sortOrder: [
+//      { by: 'TemplateName',  direction: #ASC },
+      { by: 'LastModificationDate',  direction: #DESC }
+    ],
+
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_ADS_TEMPLATE with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+    }]
+
+  @UI.identification: [ {
+  position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  TemplateName;
+
+
+  @UI.identification: [ {
+  position: 11
+  } ]
+  @UI.lineItem: [ {
+    position: 11
+  } ]
+  @UI.selectionField: [ {
+    position: 11
+  } ]
+  VersionNumber;
+
+
+  @UI.identification: [ {
+  position: 12
+  } ]
+  @UI.lineItem: [ {
+    position: 12
+  } ]
+  @UI.selectionField: [ {
+    position: 12
+  } ]
+  LastModificationDate;
+
+  @UI.identification: [ {
+  position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  Language;
+
+  @UI.identification: [ {
+  position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30,
+    hidden: true
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  FormName;
+
+  @UI.identification: [ {
+  position: 40
+  } ]
+  @UI.lineItem: [ {
+    position: 40
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  Note;
+
+  @UI.hidden: true
+  Description;
+
+
+  @UI.identification: [ {
+  position: 50
+  } ]
+  @UI.lineItem: [ {
+    position: 50
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  Locale;
+
+  @UI.identification: [ {
+  position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  CreationDate;
+
+  @UI.identification: [ {
+  position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  ManagedBy;
+
+  @UI.identification: [ {
+  position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  VersionObjectId;
+
+  @UI.identification: [ {
+  position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  IsLatestVersion;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+
+}

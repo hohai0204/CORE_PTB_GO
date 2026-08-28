@@ -1,0 +1,9 @@
+CLASS zbp_r_einv_copilot DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_einv_copilot.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_R_EINV_COPILOT IMPLEMENTATION.
+ENDCLASS.

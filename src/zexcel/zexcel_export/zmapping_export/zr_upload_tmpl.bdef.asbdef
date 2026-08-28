@@ -1,0 +1,104 @@
+managed implementation in class zbp_r_upload_tmpl unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_UPLOAD_TMPL alias _File with additional save
+persistent table ztb_upload_tmpl
+draft table ztbuploadtmpl_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( mandatory : create, readonly : update ) report_name, template ;
+  field ( readonly )
+  Uuid,
+  Status,
+  Version,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( numbering : managed )
+  Uuid;
+
+  determination getDataFile on modify { field Attachment; }
+  determination setInitialStatus on modify { create; }
+  determination setData on save { create; }
+  association _dataFile { create; with draft; }
+
+  create;
+  update;
+  delete;
+  side effects
+  {
+    field Attachment affects $self;
+  }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ztb_upload_tmpl
+    {
+      Uuid               = uuid;
+      Report_Name        = Report_Name;
+      template = template;
+      Version            = zver;
+      Status             = status;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZR_TMPL_EXPORT alias dataFile
+implementation in class ZCL_TMPL_EXPORT unique
+persistent table ztb_tmpl_export with additional save
+draft table ztbtmplexport_d
+etag master LocalLastChangedAt
+lock dependent by _root
+authorization dependent by _root
+
+{
+
+  update;
+  delete;
+
+  association _root { with draft; }
+  field ( readonly ) Uuid, Report_Name,template, Row_Num, Col_Num;
+
+  mapping for ztb_tmpl_export corresponding
+    {
+      report_name        = report_name;
+      uuid               = uuid;
+      template = template;
+      Col_Num            = col_num;
+      Row_Num            = row_num;
+      Value              = value;
+      MergeDoc           = merge_doc;
+      MergeNgang         = merge_ngang;
+      LevelNum           = level_num;
+      Width              = width;
+      fontcolor          = font_color;
+      bgcolor            = bg_color;
+      layout             = layout;
+      itemname           = itemname;
+      levelname  = levelname;
+      zlevelvalue = zlevelvalue;
+      FileLocation       = file_location;
+      CreatedAt          = created_at;
+      CreatedBy          = created_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LastChangedAt      = last_changed_at;
+    }
+}

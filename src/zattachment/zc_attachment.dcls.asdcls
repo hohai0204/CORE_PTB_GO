@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_ATTACHMENT'
+@MappingRole: true
+define role ZC_ATTACHMENT {
+  grant select on ZC_ATTACHMENT
+  where INHERITING CONDITIONS FROM ENTITY ZR_ATTACHMENT REPLACING { ROOT WITH _BaseEntity };
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage template export excel"
+  },
+  "ui5AppDetails": {
+    "appId": "zztmplexc"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8E7F0F1E90514031358871E96B00306778D27903_TM",
+    "semanticObject": "zztmpl_exc",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8E7F0F1E90514031358871E96B00306778D27903_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage template export excel",
+        "subtitle": "ZEXCEL_FORM"
+      }
+    }
+  ]
+}

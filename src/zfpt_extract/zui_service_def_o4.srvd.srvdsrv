@@ -1,0 +1,12 @@
+@EndUserText.label: 'Service Definition for Extract Service'
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_SERVICE_DEF'
+  }
+}
+define service ZUI_SERVICE_DEF_O4 {
+  expose ZC_SERVICE_DEF  as ServiceDef;
+  expose ZC_SERVICE_ATM  as ServiceAttachment;
+  expose ZC_SERVICE_FLD  as ServiceField;
+  expose ZC_SERVICE_FORM as ServiceForm;
+}

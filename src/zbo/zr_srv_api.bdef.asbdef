@@ -1,0 +1,84 @@
+managed implementation in class ZBP_R_SRV_API unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_SRV_API alias ServiceApi
+persistent table ztb_srv_api
+extensible
+draft table ztbsrv_api_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+  ServiceID,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( numbering : managed ) // uuid
+  ServiceID;
+
+  //Mark field as required
+  field ( features : instance )
+  ServiceName;
+
+
+  create;
+  update;
+  delete;
+
+  action healthCheck;
+
+  determination setIsClouddest on modify { field IsCloudDest; }
+  determination setIsCommArr on modify { field IsCommArr; }
+  determination warnIsActive on modify { field IsActive; }
+
+  validation checkMandatory on save { create; field ServiceName; }
+
+
+  side effects
+  {
+    field IsCloudDest affects field IsCommArr;
+    field IsCommArr affects field IsCloudDest;
+
+  }
+
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation checkMandatory;
+  }
+
+
+  mapping for ztb_srv_api corresponding extensible
+    {
+      ServiceID           = service_id;
+      ServiceName         = service_name;
+      CommScenario        = comm_scenario;
+      OutboundSrv         = outbound_srv;
+      CommSystemID        = comm_system_id;
+      DestinationName     = destination_name;
+      ServiceInstanceName = service_instance_name;
+      AuthMode            = auth_mode;
+      AuthUser            = auth_user;
+      AuthPass            = auth_pass;
+      AuthToken           = auth_token;
+      Note                = note;
+      IsCloudDest         = is_cloud_dest;
+      IsCommArr           = is_comm_arr;
+      IsActive            = is_active;
+      CreatedBy           = created_by;
+      CreatedAt           = created_at;
+      LocalLastChangedBy  = local_last_changed_by;
+      LocalLastChangedAt  = local_last_changed_at;
+      LastChangedAt       = last_changed_at;
+    }
+
+}

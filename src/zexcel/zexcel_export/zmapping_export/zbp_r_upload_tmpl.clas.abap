@@ -1,0 +1,9 @@
+CLASS zbp_r_upload_tmpl DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_upload_tmpl.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_R_UPLOAD_TMPL IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,30 @@
+projection implementation in class ZBP_C_ATTACHMENT unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_ATTACHMENT alias Attachment
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _AttachmentItem { with draft; }
+
+}
+
+define behavior for ZC_ATTACHMENT_I alias AttachmentItem
+{
+  use update;
+  use delete;
+
+  use association _Attachment { with draft; }
+}

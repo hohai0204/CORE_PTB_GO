@@ -1,0 +1,9 @@
+CLASS zbp_r_einv_var DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_einv_var.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_R_EINV_VAR IMPLEMENTATION.
+ENDCLASS.

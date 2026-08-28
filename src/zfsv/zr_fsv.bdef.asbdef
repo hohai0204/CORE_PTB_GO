@@ -1,0 +1,59 @@
+managed implementation in class ZBP_R_FSV unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_FSV alias StatementVersion
+persistent table ztb_fsv
+extensible
+draft table ztb_fsv_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( mandatory : create )
+  StatementVersion,
+  NodeID;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  StatementVersion,
+  NodeID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ztb_fsv corresponding extensible
+    {
+      StatementVersion   = statement_version;
+      NodeID             = node_id;
+      NodeDescription    = node_description;
+      Note               = note;
+      PaymentDiffReason  = payment_diff_reason;
+      ReasonLongText     = reason_long_text;
+      Sequence           = sequence;
+      IsBold             = is_bold;
+      IsItalic           = is_italic;
+      IsHidden           = is_hidden;
+      IsHiddenAmount     = is_hidden_amount;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

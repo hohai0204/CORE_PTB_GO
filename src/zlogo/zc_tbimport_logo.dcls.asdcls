@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TBIMPORT_LOGO'
+@MappingRole: true
+define role ZC_TBIMPORT_LOGO {
+  grant select on ZC_TBIMPORT_LOGO
+  where INHERITING CONDITIONS FROM ENTITY ZR_TBIMPORT_LOGO REPLACING { ROOT WITH _BaseEntity };
+}

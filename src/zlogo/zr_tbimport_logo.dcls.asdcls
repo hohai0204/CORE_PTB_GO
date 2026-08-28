@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBIMPORT_LOGO'
+@MappingRole: true
+define role ZR_TBIMPORT_LOGO {
+  grant select on ZR_TBIMPORT_LOGO
+  where TRUE;
+}

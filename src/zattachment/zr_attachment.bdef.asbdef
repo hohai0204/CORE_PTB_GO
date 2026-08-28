@@ -1,0 +1,92 @@
+managed implementation in class ZBP_R_ATTACHMENT unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_ATTACHMENT alias Attachment
+persistent table ztb_attachment
+extensible
+draft table ztb_attach_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+  UUID,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( numbering : managed )
+  UUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+
+  association _AttachmentItem { create; with draft; }
+
+  mapping for ztb_attachment corresponding extensible
+    {
+      UUID               = uuid;
+      ModuleObject       = module_object;
+      AppID              = app_id;
+      Attachment         = attachment;
+      Filename           = filename;
+      Mimetype           = mimetype;
+      Note               = note;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+
+define behavior for ZI_ATTACHMENT_I alias AttachmentItem
+persistent table ztb_attachment_i
+draft table ztb_attach_i_d
+lock dependent by _Attachment
+authorization dependent by _Attachment
+etag master LocalLastChangedAt
+early numbering
+{
+  update;
+  delete;
+
+  field ( readonly )
+  CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+
+  field ( readonly : update )
+  AttachmentId, ModuleObject, AppId, DocumentId;
+
+  association _Attachment { with draft; }
+  //
+  //  determination setItemLine on save { create; update; }
+
+  mapping for ztb_attachment_i corresponding
+    {
+      AttachmentID       = attachment_id;
+      ModuleObject       = module_object;
+      AppId              = app_id;
+      DocumentId         = document_id;
+      Note               = note;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

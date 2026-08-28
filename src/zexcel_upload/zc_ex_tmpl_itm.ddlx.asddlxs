@@ -1,0 +1,140 @@
+@Metadata.layer: #CORE
+annotate entity ZC_EX_TMPL_ITM with
+{
+  @UI.facet: [ {
+     label: 'General Information',
+     id: 'GeneralInfo',
+     purpose: #STANDARD,
+     position: 10 ,
+     type: #IDENTIFICATION_REFERENCE
+   } ]
+  @EndUserText.label: 'TemplateId'
+  @UI.identification: [ {
+    position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  TemplateId;
+
+  @EndUserText.label: 'FieldPosition'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'FieldPosition'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'FieldPosition'
+  } ]
+  FieldPosition;
+
+  @EndUserText.label: 'ExcelColumn'
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'ExcelColumn'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 ,
+    label: 'ExcelColumn'
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  ExcelColumn;
+
+  @EndUserText.label: 'FieldName'
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'FieldName'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 ,
+    label: 'FieldName'
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  FieldName;
+
+  @EndUserText.label: 'FieldLabel'
+  @UI.identification: [ {
+    position: 50 ,
+    label: 'FieldLabel'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 ,
+    label: 'FieldLabel'
+  } ]
+  FieldLabel;
+
+  @EndUserText.label: 'FieldType'
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'FieldType'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 ,
+    label: 'FieldType'
+  } ]
+  FieldType;
+  
+  @UI.identification: [ {
+    position: 50 
+  } ]
+  @UI.lineItem: [ {
+    position: 50 
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  Createdby;
+  
+  @UI.identification: [ {
+    position: 60 
+  } ]
+  @UI.lineItem: [ {
+    position: 60 
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  Createdat;
+  
+  @UI.identification: [ {
+    position: 70 
+  } ]
+  @UI.lineItem: [ {
+    position: 70 
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  Locallastchangedby;
+  
+  @UI.identification: [ {
+    position: 80 
+  } ]
+  @UI.lineItem: [ {
+    position: 80 
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  Locallastchangedat;
+  
+  @UI.identification: [ {
+    position: 90 
+  } ]
+  @UI.lineItem: [ {
+    position: 90 
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  Lastchangedat;
+
+
+}

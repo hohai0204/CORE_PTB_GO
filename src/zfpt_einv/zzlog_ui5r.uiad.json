@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "E-Invoice Log"
+  },
+  "ui5AppDetails": {
+    "appId": "zzlog"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_147D61506D08067F62DB59D34D53D67ABD0B5B18_TM",
+    "semanticObject": "zzlog",
+    "action": "deloy",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_147D61506D08067F62DB59D34D53D67ABD0B5B18_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "E-Invoice Log",
+        "subtitle": "ZEINV_LOG"
+      }
+    }
+  ]
+}

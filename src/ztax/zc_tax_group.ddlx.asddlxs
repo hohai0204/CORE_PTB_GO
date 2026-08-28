@@ -1,0 +1,54 @@
+@Metadata.layer: #CORE
+annotate entity ZC_TAX_GROUP
+    with 
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  },
+  {
+    label: 'Item Information',
+    id: 'ItemInfo',
+    purpose: #STANDARD,
+    position: 20 ,
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_child'
+  }
+  ]
+  
+  @UI.identification: [ {
+    position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  @EndUserText.label: 'Report Type'
+  Type;
+  
+  @UI.identification: [ {
+    position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @EndUserText.label: 'Tax Group ID'
+  TaxGroupId;
+  
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  } ]
+  @EndUserText.label: 'Tax Group Description'
+  Description;
+}

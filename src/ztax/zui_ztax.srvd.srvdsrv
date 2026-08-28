@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for ZTAX'
+define service ZUI_ZTAX {
+  expose ZC_TAX_GROUP as TaxGroup;
+  expose ZC_TAX_CODE  as TaxCode;
+}

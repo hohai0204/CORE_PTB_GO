@@ -1,0 +1,204 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        title: {
+            type: #STANDARD,
+            value: 'FormName'
+        },
+        description: {
+            type: #STANDARD,
+            value: 'Note'
+        },
+        typeName: 'Form',
+        typeNamePlural: 'Forms'
+    },
+      /* Presentation Variant */
+      presentationVariant: [{
+        sortOrder: [
+          { by: 'FormName',  direction: #ASC }
+        ],
+    
+        visualizations: [{ type: #AS_LINEITEM }]
+      }]
+}
+annotate view ZC_ADS_FORM with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  }, {
+        label: 'Templates',
+      id: 'Templates',
+      purpose: #STANDARD,
+      position: 20 ,
+      type: #LINEITEM_REFERENCE,
+      targetElement: 'Template'
+  } ]
+  @UI.identification: [ {
+    position: 10
+  }, { label: 'Refresh Template', type: #FOR_ACTION, dataAction: 'getTemplate' } ]
+  @UI.lineItem: [ {
+    position: 10
+  }, { label: 'Refresh Template', type: #FOR_ACTION, dataAction: 'getTemplate' } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  FormName;
+
+  @EndUserText.label: 'Description'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Description'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'Description'
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @UI.hidden: true
+  Description;
+
+  @EndUserText.label: 'Note'
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'Note'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 ,
+    label: 'Note'
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  Note;
+
+  @EndUserText.label: 'Tcode'
+  @UI.identification: [ {
+    position: 31 ,
+    label: 'Tcode'
+  } ]
+  @UI.lineItem: [ {
+    position: 31 ,
+    label: 'Tcode'
+  } ]
+  @UI.selectionField: [ {
+    position: 31
+  } ]
+  Tcode;
+
+  @EndUserText.label: 'CreationDate'
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'CreationDate'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 ,
+    label: 'CreationDate'
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  CreationDate;
+
+  @EndUserText.label: 'LastModificationDate'
+  @UI.identification: [ {
+    position: 50 ,
+    label: 'LastModificationDate'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 ,
+    label: 'LastModificationDate'
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  LastModificationDate;
+
+  @EndUserText.label: 'ManagedBy'
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'ManagedBy'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 ,
+    label: 'ManagedBy'
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  ManagedBy;
+
+  @EndUserText.label: 'TcodeDesc'
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'TcodeDesc'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 ,
+    label: 'TcodeDesc'
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  TcodeDesc;
+
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 120
+  } ]
+  @UI.lineItem: [ {
+    position: 120
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  LocalLastChangedAt;
+
+  @UI.identification: [ {
+    position: 130
+  } ]
+  @UI.lineItem: [ {
+    position: 130
+  } ]
+  @UI.selectionField: [ {
+    position: 130
+  } ]
+  LastChangedAt;
+}

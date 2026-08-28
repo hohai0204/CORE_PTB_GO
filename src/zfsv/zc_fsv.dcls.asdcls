@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_FSV'
+@MappingRole: true
+define role ZC_FSV {
+  grant select on ZC_FSV
+  where INHERITING CONDITIONS FROM ENTITY ZR_FSV REPLACING { ROOT WITH _BaseEntity };
+}

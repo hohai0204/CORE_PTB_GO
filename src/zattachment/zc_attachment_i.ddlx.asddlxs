@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { title: { type: #STANDARD, value: 'DocumentId' },
+                  description: { type: #STANDARD, value: 'AttachmentId' } }
+
+annotate entity ZC_ATTACHMENT_I with
+
+{
+  @EndUserText.label: 'AttachmentId'
+  @UI.facet: [ { label: 'General Information',
+                 id: 'GeneralInfo',
+                 purpose: #STANDARD,
+                 position: 10,
+                 type: #IDENTIFICATION_REFERENCE },
+                 { label: 'Attachment',
+                 id: 'Attachment',
+                 purpose: #STANDARD,
+                 position: 20,
+                 type: #IDENTIFICATION_REFERENCE,
+                 targetElement: '_Attachment' }]
+                 
+                 
+  @UI.identification: [ { position: 10, label: 'Attachment Id' } ]
+  @UI.lineItem: [ { position: 10, label: 'Attachment Id' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  AttachmentId;
+
+
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  ModuleObject;
+
+
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  AppId;
+
+
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 40 } ]
+  DocumentId;
+
+  @UI.identification: [ { position: 50 } ]
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.selectionField: [ { position: 50 } ]
+  Note;
+
+
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80 } ]
+//  @UI.selectionField: [ { position: 80 } ]
+  CreatedBy;
+
+  @UI.identification: [ { position: 90 } ]
+  @UI.lineItem: [ { position: 90 } ]
+//  @UI.selectionField: [ { position: 90 } ]
+  CreatedAt;
+
+  @UI.identification: [ { position: 100 } ]
+  @UI.lineItem: [ { position: 100 } ]
+//  @UI.selectionField: [ { position: 100 } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ { position: 110 } ]
+  @UI.lineItem: [ { position: 110 } ]
+//  @UI.selectionField: [ { position: 110 } ]
+  LocalLastChangedAt;
+
+  /* Associations */
+  //  _Attachment;
+}

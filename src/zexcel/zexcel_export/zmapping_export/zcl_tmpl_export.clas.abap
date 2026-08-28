@@ -1,0 +1,9 @@
+CLASS zcl_tmpl_export DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_upload_tmpl.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_TMPL_EXPORT IMPLEMENTATION.
+ENDCLASS.
